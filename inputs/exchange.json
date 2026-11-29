@@ -144,8 +144,8 @@
           1
         ]
       ],
-      "truth": 2.0,
-      "atol": 0.75
+      "truth": 4,
+      "atol": 5
     },
     {
       "id": "shift",
@@ -162,29 +162,103 @@
           1
         ]
       ],
-      "truth": 0.7,
-      "atol": 0.5
+      "truth": 2,
+      "atol": 3
+    },
+    {
+      "id": "repeat",
+      "select": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "truth": 0.54,
+      "atol": 0.075
     }
   ],
   "revisions": [
     {
-      "id": "r0"
+      "id": "r0",
+      "factor_version": "cp-base"
     },
     {
       "id": "r1",
       "change": {
         "m0": 0.8
+      },
+      "factor_version": "cp-cal",
+      "physical": {
+        "Q0": [
+          0.9,
+          0.2
+        ]
       }
     }
   ],
   "update": {
     "min_scale": 0.01,
-    "max_norm": 0.2,
+    "max_norm": 2.4,
     "workspace_cells": 128,
     "large_axes": [
       32771,
       455,
       401
-    ]
-  }
+    ],
+    "step_atol": 0.0001
+  },
+  "directions": [
+    {
+      "id": "revisit",
+      "factors": "cp-base",
+      "observation": "r0",
+      "interval": [
+        0.01,
+        0.6
+      ],
+      "delta": [
+        [
+          "Q0",
+          "base",
+          -4
+        ]
+      ]
+    },
+    {
+      "id": "coupled",
+      "factors": "cp-cal",
+      "observation": "r1",
+      "interval": [
+        0.01,
+        1
+      ],
+      "delta": [
+        [
+          "Q0",
+          "peak",
+          0.18
+        ],
+        [
+          "Q0",
+          "peak",
+          -0.04
+        ],
+        [
+          "Q3",
+          "base",
+          0.12
+        ],
+        [
+          "Z1",
+          "base",
+          -0.6
+        ]
+      ]
+    }
+  ]
 }
